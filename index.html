@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #2d1b2e;;
+      font-family: sans-serif;
+    }
+    .calc {
+      background: #3d2040;;
+      border-radius: 12px;
+      padding: 20px;
+      width: 280px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .screen {
+      background: #2d1b2e;;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: right;
+      margin-bottom: 16px;
+    }
+    .expr { font-size: 13px; color: #c9a8cb; min-height: 18px; }
+    .result { font-size: 28px; font-weight: 500; color: white; } 
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    button {
+      padding: 16px 0;
+      font-size: 16px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+    }
+    button:hover { background: #f5f5f5; }
+    .op { background: #f0f0f0; }
+    .eq { background: #185FA5; color: white; border-color: #185FA5; }
+    .clr { color: red; }
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <div class="screen">
+      <div class="expr" id="expr"></div>
+      <div class="result" id="result">0</div>
+    </div>
+    <div class="buttons">
+      <button class="clr" onclick="clearAll()">C</button>
+      <button class="op" onclick="deleteLast()">⌫</button>
+      <button class="op" onclick="append('%')">%</button>
+      <button class="op" onclick="append('/')">÷</button>
+
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button class="op" onclick="append('*')">×</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button class="op" onclick="append('-')">−</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button class="op" onclick="append('+')">+</button>
+
+      <button onclick="append('0')" style="grid-column: span 2;">0</button>
+      <button onclick="append('.')">.</button>
+      <button class="eq" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    let expression = '';
+
+    function append(val) {
+      expression += val;
+      document.getElementById('expr').textContent = expression;
+      document.getElementById('result').textContent = expression;
+    }
+
+    function clearAll() {
+      expression = '';
+      document.getElementById('result').textContent = '0';
+      document.getElementById('expr').textContent = '';
+    }
+
+    function deleteLast() {
+      expression = expression.slice(0, -1);
+      document.getElementById('result').textContent = expression || '0';
+      document.getElementById('expr').textContent = expression;
+    }
+
+    function calculate() {
+      try {
+        const ans = eval(expression);
+        document.getElementById('expr').textContent = expression + ' =';
+        document.getElementById('result').textContent = ans;
+        expression = String(ans);
+      } catch {
+        document.getElementById('result').textContent = 'Error';
+        expression = '';
+      }
+    }
+  </script>
+</body>
+</html>
